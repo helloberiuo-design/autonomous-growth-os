@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <title>Autonomous AI Social Media Growth OS</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <div><div class="brand-title">GrowthOS AI</div><div class="brand-sub">v2.0 • Autonomous</div></div>
+        <button class="menu-close" onclick="toggleMenu(false)">✕</button>
+      </div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-tab="command" onclick="goTab('command')"><span>⌘</span>Command Center</button>
+        <button class="nav-item" data-tab="brain" onclick="goTab('brain')"><span>🧠</span>AI Brain</button>
+        <button class="nav-item" data-tab="channels" onclick="goTab('channels')"><span>📡</span>Channels</button>
+        <button class="nav-item" data-tab="analytics" onclick="goTab('analytics')"><span>📊</span>Analytics</button>
+        <button class="nav-item" data-tab="strategy" onclick="goTab('strategy')"><span>🧭</span>Growth Strategy</button>
+        <button class="nav-item" data-tab="studio" onclick="goTab('studio')"><span>🎬</span>Video Studio</button>
+        <button class="nav-item" data-tab="library" onclick="goTab('library')"><span>🗂️</span>Content Library</button>
+        <button class="nav-item" data-tab="publishing" onclick="goTab('publishing')"><span>📤</span>Publishing Manager</button>
+        <button class="nav-item" data-tab="integrations" onclick="goTab('integrations')"><span>🔌</span>Integrations</button>
+        <button class="nav-item" data-tab="settings" onclick="goTab('settings')"><span>⚙️</span>Settings</button>
+      </nav>
+    </aside>
+    <div class="main-col">
+      <header class="topbar">
+        <button class="menu-btn" onclick="toggleMenu(true)">☰</button>
+        <div class="top-title" id="pageTitle">Command Center</div>
+        <span class="pill" id="readinessPill">Ready —%</span>
+      </header>
+      <main class="content">
+        <section id="tab-command" class="tab active">
+          <div id="ccWarn" class="warn-box" style="display:none"></div>
+          <div class="hero-card">
+            <div><div class="muted">System Readiness</div><div class="hero-score" id="ccScore">—%</div></div>
+            <div class="btn-group">
+              <button class="btn primary" onclick="genStrategy('weekly')">Generate Weekly Plan</button>
+              <button class="btn secondary" onclick="goTab('studio')">New Video</button>
+            </div>
+          </div>
+          <div class="kpi-grid" id="ccKpis"></div>
+          <div class="card"><h3>Platform & AI Health</h3><div id="ccChecks" class="stack"></div></div>
+          <div class="card"><h3>Recent AI Brain Decisions</h3><div id="ccDecisions" class="stack"></div></div>
+        </section>
+        <section id="tab-brain" class="tab">
+          <div class="card"><h3>AI Brain Decision Log</h3><div id="brainDecisions" class="stack"></div></div>
+          <div class="card">
+            <h3>AI Memory & Learning System</h3>
+            <div class="row2">
+              <select id="memCat"><option value="objective">objective</option><option value="identity">identity</option><option value="preference">preference</option><option value="pattern">pattern</option><option value="experiment">experiment</option><option value="performance">performance</option><option value="task">task</option><option value="failed_strategy">failed_strategy</option></select>
+              <input id="memImp" type="number" min="1" max="5" value="4" placeholder="Importance 1-5" />
+            </div>
+            <input id="memTitle" placeholder="Memory title" />
+            <textarea id="memContent" rows="2" placeholder="What should the AI remember?"></textarea>
+            <button class="btn primary full" onclick="addMemory()">Save AI Memory</button>
+            <div id="memoriesList" class="stack" style="margin-top:10px"></div>
+          </div>
+        </section>
+        <section id="tab-channels" class="tab">
+          <div class="card"><h3>Connected Platforms (YouTube, Instagram, Facebook)</h3><div id="channelsList" class="stack"></div></div>
+        </section>
+        <section id="tab-analytics" class="tab">
+          <div id="anWarn" class="warn-box" style="display:none"></div>
+          <div class="kpi-grid" id="anKpis"></div>
+          <div class="card"><h3>Channel Diagnosis (Working / Failing / Why)</h3><div id="anDiagnosis" class="stack"></div></div>
+          <div class="card">
+            <h3>Record Verified Metric</h3>
+            <div class="row2"><select id="mPlat"><option value="youtube">YouTube</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option></select><input id="mCat" placeholder="Category" value="general" /></div>
+            <input id="mTitle" placeholder="Video title" />
+            <div class="row3"><input id="mViews" type="number" placeholder="Views" value="0" /><input id="mLikes" type="number" placeholder="Likes" value="0" /><input id="mComments" type="number" placeholder="Comments" value="0" /></div>
+            <div class="row3"><input id="mHook" type="number" placeholder="Hook %" value="50" /><input id="mWatch" type="number" placeholder="Watch %" value="40" /><input id="mCtr" type="number" placeholder="CTR %" value="4.5" /></div>
+            <div class="row2"><input id="mHour" type="number" min="0" max="23" value="19" placeholder="Hour IST" /><input id="mShares" type="number" value="0" placeholder="Shares" /></div>
+            <button class="btn primary full" onclick="saveMetric()">Log Real Metric</button>
+          </div>
+        </section>
+        <section id="tab-strategy" class="tab">
+          <div class="card">
+            <h3>Generate Strategy Roadmap</h3>
+            <div class="row2"><select id="stHorizon"><option value="daily">Daily Plan</option><option value="weekly" selected>Weekly Calendar</option><option value="monthly">Monthly Roadmap</option></select><select id="stPlat"><option value="all">All 3 Platforms</option><option value="youtube">YouTube</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option></select></div>
+            <button class="btn primary full" onclick="genStrategy()">Generate Strategy</button>
+          </div>
+          <div class="card"><h3>Active & Past Strategies</h3><div id="strategiesList" class="stack"></div></div>
+        </section>
+        <section id="tab-studio" class="tab">
+          <div class="card">
+            <h3>AI Video Production Studio</h3>
+            <input id="vsTopic" placeholder="Topic (e.g. Bermuda Triangle ka asli raaz)" />
+            <div class="row2"><select id="vsWorkflow"><option value="text_to_video">Text-to-Video</option><option value="image_to_video">Image-to-Video</option><option value="reference_video">Reference-Video</option></select><select id="vsAspect"><option value="9:16">9:16 (Shorts / Reels)</option><option value="1:1">1:1 (Square)</option><option value="16:9">16:9 (Landscape)</option></select></div>
+            <button class="btn secondary full" onclick="genPackage()">✨ Generate Script, Storyboard & SEO</button>
+            <input id="vsTitle" placeholder="Title" />
+            <input id="vsHook" placeholder="0-2s Hook" />
+            <textarea id="vsScript" rows="4" placeholder="Video script…"></textarea>
+            <div class="row2"><select id="vsProvider"></select><input id="vsDuration" type="number" min="12" max="60" value="16" placeholder="Seconds" /></div>
+            <input id="vsMcpTool" value="generate_video" placeholder="MCP tool name (if MCP provider)" />
+            <button class="btn primary full" onclick="produceVideo()">🎬 Produce Video + Thumbnail + SRT</button>
+          </div>
+        </section>
+        <section id="tab-library" class="tab">
+          <div class="card"><h3>Produced Content Library</h3><div id="libraryList" class="stack"></div></div>
+        </section>
+        <section id="tab-publishing" class="tab">
+          <div class="card">
+            <h3>Schedule & Approval Queue</h3>
+            <select id="pubContent"></select>
+            <input id="pubTitle" placeholder="Post title" />
+            <textarea id="pubCaption" rows="2" placeholder="Platform caption / description"></textarea>
+            <div class="chips"><label class="chip"><input type="checkbox" class="pubPlat" value="youtube" checked /> YouTube</label><label class="chip"><input type="checkbox" class="pubPlat" value="instagram" checked /> Instagram</label><label class="chip"><input type="checkbox" class="pubPlat" value="facebook" checked /> Facebook</label></div>
+            <label class="chip full"><input type="checkbox" id="pubDry" checked /> Dry-Run Mode (safe test, 0 quota)</label>
+            <button class="btn primary full" onclick="enqueuePublish()">Add to Approval Queue</button>
+          </div>
+          <div class="card"><h3>Publishing History & Queue</h3><div id="queueList" class="stack"></div></div>
+        </section>
+        <section id="tab-integrations" class="tab">
+          <div class="card">
+            <h3>Add Provider (AI / Video / Image / Voice / MCP)</h3>
+            <input id="prName" placeholder="Provider name (e.g. Kling MCP, Gemini Backup)" />
+            <div class="row2"><select id="prCat"><option value="ai_model">AI Model</option><option value="video_gen">Video Gen</option><option value="image_gen">Image Gen</option><option value="voice">Voice / TTS</option><option value="mcp">MCP Server</option><option value="automation">Automation</option></select><select id="prType"><option value="gemini">gemini</option><option value="openai_compat">openai_compat</option><option value="custom_rest">custom_rest</option><option value="mcp_http">mcp_http</option></select></div>
+            <input id="prUrl" placeholder="Endpoint URL" />
+            <div class="row2"><input id="prModel" placeholder="Model name (optional)" /><input id="prKey" type="password" placeholder="API Key / Bearer Token" /></div>
+            <label class="chip"><input type="checkbox" id="prPref" /> Set as preferred</label>
+            <button class="btn primary full" onclick="addProvider()">Connect Provider</button>
+          </div>
+          <div class="card"><h3>Configured Providers</h3><div id="providersList" class="stack"></div></div>
+        </section>
+        <section id="tab-settings" class="tab">
+          <div class="card">
+            <h3>Onboarding Profile & Goals</h3>
+            <input id="profNiche" placeholder="Channel niche" />
+            <textarea id="profGoals" rows="2" placeholder="Growth objectives"></textarea>
+            <div class="row2"><select id="profLang"><option value="Hinglish">Hinglish</option><option value="Hindi">Hindi</option><option value="English">English</option></select><select id="profAuto"><option value="approval_required">Approval Required (Safe)</option><option value="semi_auto">Semi-Auto</option></select></div>
+            <button class="btn secondary full" onclick="saveProfile()">Save Profile & Sync Memory</button>
+          </div>
+          <div class="card">
+            <h3>Encrypted Credential Vault</h3>
+            <label>Gemini API Key <span id="v_gemini_api_key" class="tag"></span></label><input id="s_gemini_api_key" type="password" placeholder="AIza..." />
+            <label>YouTube Data API Key <span id="v_youtube_api_key" class="tag"></span></label><input id="s_youtube_api_key" type="password" placeholder="AIza..." />
+            <label>YouTube OAuth Token <span id="v_youtube_oauth_access_token" class="tag"></span></label><input id="s_youtube_oauth_access_token" type="password" placeholder="ya29..." />
+            <label>Instagram Token (separate) <span id="v_instagram_access_token" class="tag"></span></label><input id="s_instagram_access_token" type="password" placeholder="IG token" />
+            <label>Instagram User ID <span id="v_instagram_user_id" class="tag"></span></label><input id="s_instagram_user_id" placeholder="1784..." />
+            <label>Facebook Page Token (separate) <span id="v_facebook_page_access_token" class="tag"></span></label><input id="s_facebook_page_access_token" type="password" placeholder="EAAG..." />
+            <label>Facebook Page ID <span id="v_facebook_page_id" class="tag"></span></label><input id="s_facebook_page_id" placeholder="100..." />
+            <button class="btn primary full" onclick="saveSecrets()">🔒 Save Encrypted Secrets</button>
+          </div>
+          <div class="card"><h3>System Backup & Audit Logs</h3><button class="btn secondary full" onclick="backupDb()">Create Database Backup</button><div id="auditList" class="stack" style="margin-top:8px"></div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
