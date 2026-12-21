@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+.env
+.vault_key
+*.db
+*.db-shm
+*.db-wal
+*.mp4
